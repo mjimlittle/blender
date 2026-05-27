@@ -279,18 +279,21 @@ static void adjust_fcurve_key_frame_values(FCurve *fcurve,
                                            const Function &function)
 {
   /* Adjust key frames. */
+  const int tot = fcurve->totvert;
   if (fcurve->bezt) {
-    for (int i = 0; i < fcurve->totvert; i++) {
-      fcurve->bezt[i].vec[0][1] = function(fcurve->bezt[i].vec[0][1]);
-      fcurve->bezt[i].vec[1][1] = function(fcurve->bezt[i].vec[1][1]);
-      fcurve->bezt[i].vec[2][1] = function(fcurve->bezt[i].vec[2][1]);
+    auto bezt = fcurve->bezt;
+    for (int i = 0; i < tot; ++i) {
+      bezt[i].vec[0][1] = function(bezt[i].vec[0][1]);
+      bezt[i].vec[1][1] = function(bezt[i].vec[1][1]);
+      bezt[i].vec[2][1] = function(bezt[i].vec[2][1]);
     }
   }
 
   /* Adjust baked key frames. */
   if (fcurve->fpt) {
-    for (int i = 0; i < fcurve->totvert; i++) {
-      fcurve->fpt[i].vec[1] = function(fcurve->fpt[i].vec[1]);
+    auto fpt = fcurve->fpt;
+    for (int i = 0; i < tot; ++i) {
+      fpt[i].vec[1] = function(fpt[i].vec[1]);
     }
   }
 
